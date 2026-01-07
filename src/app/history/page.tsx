@@ -79,9 +79,6 @@ export default function HistoryPage() {
             book: entry.book,
             chapter: entry.chapter.toString(),
         });
-        if (entry.verse) {
-            params.set('verse', entry.verse.toString());
-        }
         router.push(`/dashboard?${params.toString()}`);
     };
 
@@ -172,9 +169,7 @@ export default function HistoryPage() {
                                 <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
                                     {entries.map((entry, index) => {
                                         const bookInfo = getBookById(entry.book);
-                                        const reference = `${bookInfo?.name || entry.book} ${entry.chapter}${
-                                            entry.verse ? `:${entry.verse}` : ''
-                                        }`;
+                                        const reference = `${bookInfo?.name || entry.book} ${entry.chapter}`;
                                         const time = new Date(entry.readAt).toLocaleTimeString('en-US', {
                                             hour: 'numeric',
                                             minute: '2-digit',
@@ -183,9 +178,8 @@ export default function HistoryPage() {
                                         return (
                                             <div
                                                 key={entry.$id}
-                                                className={`flex items-center justify-between p-4 hover:bg-gray-50 transition-colors ${
-                                                    index !== entries.length - 1 ? 'border-b border-gray-100' : ''
-                                                }`}
+                                                className={`flex items-center justify-between p-4 hover:bg-gray-50 transition-colors ${index !== entries.length - 1 ? 'border-b border-gray-100' : ''
+                                                    }`}
                                             >
                                                 <div className="flex items-center gap-4">
                                                     <div className="w-10 h-10 bg-indigo/10 rounded-lg flex items-center justify-center">
