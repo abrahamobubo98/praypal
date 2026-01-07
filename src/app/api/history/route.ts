@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
         const user = await account.get();
         const body = await request.json();
 
-        const { book, chapter, verse, version } = body;
+        const { book, chapter, version } = body;
 
         if (!book || !chapter || !version) {
             return NextResponse.json(
@@ -86,7 +86,6 @@ export async function POST(request: NextRequest) {
                 userId: user.$id,
                 book,
                 chapter,
-                verse: verse || null,
                 version,
                 readAt: new Date().toISOString(),
             };

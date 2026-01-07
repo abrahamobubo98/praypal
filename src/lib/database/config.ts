@@ -43,7 +43,6 @@ export interface ReadingHistoryEntry {
     userId: string;
     book: string;
     chapter: number;
-    verse?: number;
     version: string;
     readAt: string;
 }

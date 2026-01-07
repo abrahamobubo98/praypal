@@ -28,7 +28,7 @@
                     "default": null
                 },
                 {
-                    "key": "preferredVersion",
+                    "key": "defaultVersion",
                     "type": "string",
                     "required": false,
                     "array": false,
@@ -40,7 +40,7 @@
                     "type": "string",
                     "required": false,
                     "array": false,
-                    "size": 10,
+                    "size": 20,
                     "default": "medium"
                 },
                 {
@@ -56,7 +56,6 @@
                 {
                     "key": "userId_index",
                     "type": "unique",
-                    "status": "failed",
                     "attributes": [
                         "userId"
                     ],
@@ -102,7 +101,16 @@
                     "default": null
                 },
                 {
-                    "key": "verse",
+                    "key": "verseStart",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "min": 1,
+                    "max": 200,
+                    "default": null
+                },
+                {
+                    "key": "verseEnd",
                     "type": "integer",
                     "required": false,
                     "array": false,
@@ -127,24 +135,38 @@
                     "default": null
                 },
                 {
-                    "key": "createdAt",
-                    "type": "datetime",
+                    "key": "verseText",
+                    "type": "string",
                     "required": true,
                     "array": false,
-                    "format": "",
+                    "size": 5000,
                     "default": null
                 }
             ],
             "indexes": [
                 {
+                    "key": "userId_index",
+                    "type": "key",
+                    "attributes": [
+                        "userId"
+                    ],
+                    "orders": [
+                        "ASC"
+                    ]
+                },
+                {
                     "key": "book_chapter_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId",
+                        "book",
                         "chapter"
                     ],
-                    "orders": []
+                    "orders": [
+                        "ASC",
+                        "ASC",
+                        "ASC"
+                    ]
                 }
             ]
         },
@@ -204,7 +226,6 @@
                 {
                     "key": "userId_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId"
                     ],
@@ -215,7 +236,6 @@
                 {
                     "key": "recent_reads",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId",
                         "readAt"
@@ -228,12 +248,12 @@
             ]
         },
         {
-            "$id": "prayer_journal",
+            "$id": "journal_entries",
             "$permissions": [
                 "create(\"users\")"
             ],
             "databaseId": "praypal_db",
-            "name": "Prayer Journal",
+            "name": "Journal Entries",
             "enabled": true,
             "documentSecurity": true,
             "attributes": [
@@ -262,11 +282,19 @@
                     "default": null
                 },
                 {
-                    "key": "category",
+                    "key": "prayerType",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 20,
+                    "default": null
+                },
+                {
+                    "key": "linkedVerse",
                     "type": "string",
                     "required": false,
                     "array": false,
-                    "size": 50,
+                    "size": 100,
                     "default": null
                 },
                 {
@@ -283,37 +311,12 @@
                     "array": false,
                     "format": "",
                     "default": null
-                },
-                {
-                    "key": "linkedVerses",
-                    "type": "string",
-                    "required": false,
-                    "array": true,
-                    "size": 500,
-                    "default": null
-                },
-                {
-                    "key": "createdAt",
-                    "type": "datetime",
-                    "required": true,
-                    "array": false,
-                    "format": "",
-                    "default": null
-                },
-                {
-                    "key": "updatedAt",
-                    "type": "datetime",
-                    "required": true,
-                    "array": false,
-                    "format": "",
-                    "default": null
                 }
             ],
             "indexes": [
                 {
                     "key": "userId_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId"
                     ],
@@ -322,25 +325,11 @@
                     ]
                 },
                 {
-                    "key": "recent_entries",
+                    "key": "prayerType_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId",
-                        "createdAt"
-                    ],
-                    "orders": [
-                        "ASC",
-                        "DESC"
-                    ]
-                },
-                {
-                    "key": "category_index",
-                    "type": "key",
-                    "status": "available",
-                    "attributes": [
-                        "userId",
-                        "category"
+                        "prayerType"
                     ],
                     "orders": [
                         "ASC",
@@ -350,7 +339,6 @@
                 {
                     "key": "answered_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId",
                         "isAnswered"
@@ -435,7 +423,6 @@
                 {
                     "key": "userId_date_index",
                     "type": "unique",
-                    "status": "available",
                     "attributes": [
                         "userId",
                         "date"
@@ -502,7 +489,6 @@
                 {
                     "key": "userId_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId"
                     ],
@@ -513,7 +499,6 @@
                 {
                     "key": "recent_conversations",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId",
                         "lastMessageAt"
@@ -526,7 +511,6 @@
                 {
                     "key": "bookmarked_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId",
                         "isBookmarked"
@@ -585,7 +569,6 @@
                 {
                     "key": "conversation_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "conversationId"
                     ],
@@ -596,7 +579,6 @@
                 {
                     "key": "userId_index",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "userId"
                     ],
@@ -607,7 +589,6 @@
                 {
                     "key": "conversation_messages",
                     "type": "key",
-                    "status": "available",
                     "attributes": [
                         "conversationId",
                         "userId"
