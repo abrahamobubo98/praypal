@@ -195,7 +195,7 @@ export default function Home() {
             <div className="hidden md:flex items-center gap-8">
               <a href="#features" className="text-gray-600 hover:text-indigo transition-colors">Features</a>
               <a href="#how-it-works" className="text-gray-600 hover:text-indigo transition-colors">How It Works</a>
-              <a href="#download" className="btn-primary px-6 py-2.5 rounded-full font-medium">
+              <a href="/login" className="btn-primary px-6 py-2.5 rounded-full font-medium">
                 Get Started
               </a>
             </div>
